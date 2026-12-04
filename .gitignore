@@ -1,0 +1,42 @@
+# Compiled binaries and build artifacts
+scripts/benchmark-cublas
+*.o
+*.out
+__pycache__/
+*.pyc
+
+# Firmware and binary dumps (never commit to git)
+*.bin
+*.BIN
+*.rom
+*.ROM
+*.dump
+*.raw
+*.img
+*.efi
+*.EFI
+*.pkg.tar.zst
+
+# Security, keys, and backups
+*.key
+*.pem
+*.pfx
+*.bak
+*.bak-*
+*.secret
+backups/
+audit-logs/
+usb-stage/
+
+# Logs and scratch files
+*.log
+scratch/
+tmp/
+*.tmp
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
