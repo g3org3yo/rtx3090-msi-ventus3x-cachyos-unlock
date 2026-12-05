@@ -119,7 +119,7 @@ for cand in /boot/grub/grub.cfg /efi/grub/grub.cfg /boot/efi/grub/grub.cfg; do
 done
 
 if [[ -n "$GRUB_CFG" && -d /etc/grub.d ]]; then
-  CUSTOM_FILE="/etc/grub.d/41_cachyos_rtx3090_unlock"
+  CUSTOM_FILE="/etc/grub.d/09_cachyos_rtx3090_unlock"
   echo "Detected bootloader : GRUB"
   echo "Source grub.cfg     : $GRUB_CFG"
   echo "Custom entry file   : $CUSTOM_FILE"

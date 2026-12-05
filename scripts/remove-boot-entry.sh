@@ -28,15 +28,22 @@ for dir in "${ESP_PATH}/loader/entries" /boot/loader/entries /efi/loader/entries
   fi
 done
 
-if [[ -f /etc/grub.d/41_cachyos_rtx3090_unlock ]]; then
-  rm -v /etc/grub.d/41_cachyos_rtx3090_unlock
+GRUB_REMOVED=0
+for grub_script in /etc/grub.d/09_cachyos_rtx3090_unlock /etc/grub.d/41_cachyos_rtx3090_unlock; do
+  if [[ -f "$grub_script" ]]; then
+    rm -v "$grub_script"
+    GRUB_REMOVED=1
+    REMOVED=1
+  fi
+done
+
+if [[ "$GRUB_REMOVED" -eq 1 ]]; then
   for cfg in /boot/grub/grub.cfg /efi/grub/grub.cfg /boot/efi/grub/grub.cfg; do
     if [[ -f "$cfg" ]]; then
       grub-mkconfig -o "$cfg"
       break
     fi
   done
-  REMOVED=1
 fi
 
 if [[ "$REMOVED" -eq 1 ]]; then

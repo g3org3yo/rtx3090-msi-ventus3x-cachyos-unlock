@@ -182,15 +182,28 @@ Only after the Phase 1 USB test passes cleanly (`PASS=5, WARN=0, FAIL=0`):
    ```
    Type `CONFIRM` when prompted. For GRUB, this:
    - Backs up `/etc/default/grub`, `/boot/grub/grub.cfg`, and `/etc/grub.d` to `/var/backups/rtx3090-gpu-unlock-<timestamp>/`.
-   - Clones your active stock `CachyOS Linux` `menuentry` into `/etc/grub.d/41_cachyos_rtx3090_unlock` with title **`CachyOS (RTX 3090 Unlocked)`** and appends `gpu_unlock.targets=0000:0a:00.0`.
-   - Leaves the stock **`CachyOS Linux`** (`GRUB_DEFAULT=0`) and **`Windows Boot Manager`** entries **100% untouched**.
+   - Clones your active stock `CachyOS Linux` `menuentry` into `/etc/grub.d/09_cachyos_rtx3090_unlock` (directly above `10_linux`) with title **`CachyOS (RTX 3090 Unlocked)`** and appends `gpu_unlock.targets=0000:0a:00.0`.
+   - Leaves the stock **`CachyOS Linux`** (`10_linux`) and **`Windows Boot Manager`** entry definitions **100% untouched**.
    - Regenerates `/boot/grub/grub.cfg` via `grub-mkconfig -o /boot/grub/grub.cfg`.
 
-2. **Test Cold Boot from Internal Drive:**
+2. **Optional Dual-Boot GRUB Menu Ordering (`Windows` 1st, `Unlocked CachyOS` 2nd, `Stock CachyOS` 3rd):**
+   By default (`GRUB_DEFAULT=0` in `/etc/default/grub`), placing `09_cachyos_rtx3090_unlock` before `10_linux` makes `CachyOS (RTX 3090 Unlocked)` the top entry while `30_os-prober` puts `Windows Boot Manager` further down. To place **`Windows Boot Manager`** first (`GRUB_DEFAULT=0`), **`CachyOS (RTX 3090 Unlocked)`** second, and stock **`CachyOS Linux`** third:
+   ```bash
+   sudo cp -a /boot/grub/grub.cfg /boot/grub/grub.cfg.bak-reorder && \
+   sudo mv -v /etc/grub.d/30_os-prober /etc/grub.d/08_os-prober && \
+   sudo grub-mkconfig -o /boot/grub/grub.cfg
+   ```
+   To prevent future `grub` package upgrades via `pacman` from recreating `/etc/grub.d/30_os-prober` alongside `/etc/grub.d/08_os-prober` (which would cause duplicate Windows entries), add this line to `/etc/pacman.conf` under `[options]`:
+   ```ini
+   NoExtract = etc/grub.d/30_os-prober
+   ```
+   *(If a future `grub` release updates `os-prober` logic, inspect the upstream script or temporarily re-extract it into `08_os-prober`.)*
+
+3. **Test Cold Boot from Internal Drive:**
    - Unplug the test USB, run `systemctl poweroff`, power back on, and select **`CachyOS (RTX 3090 Unlocked)`** from the internal GRUB menu.
    - Re-run `./scripts/verify-unlock.sh --bench`.
 
-3. **Clean Rollback (at any time):**
+4. **Clean Rollback (at any time):**
    ```bash
    sudo ./scripts/remove-boot-entry.sh
    ```
@@ -205,7 +218,7 @@ Only after the Phase 1 USB test passes cleanly (`PASS=5, WARN=0, FAIL=0`):
 ## 6. Kernel Update Maintenance Notes
 
 - **DKMS rebuilds automatically** when `linux-cachyos` / `linux-cachyos-headers` update (`gpu_unlock.ko.zst` is rebuilt for the new kernel and included by `mkinitcpio`).
-- **On CachyOS**, `/boot/vmlinuz-linux-cachyos` and `/boot/initramfs-linux-cachyos.img` keep stable `pkgbase` filenames across kernel upgrades, so `/etc/grub.d/41_cachyos_rtx3090_unlock` continues pointing to the updated kernel/initramfs automatically.
+- **On CachyOS**, `/boot/vmlinuz-linux-cachyos` and `/boot/initramfs-linux-cachyos.img` keep stable `pkgbase` filenames across kernel upgrades, so `/etc/grub.d/09_cachyos_rtx3090_unlock` continues pointing to the updated kernel/initramfs automatically.
 - **If you switch kernel flavors** (e.g., to `linux-cachyos-bore` or `linux-cachyos-lts`), or change root flags/initramfs paths, re-run:
   ```bash
   sudo ./scripts/remove-boot-entry.sh

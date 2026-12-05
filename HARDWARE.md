@@ -59,5 +59,5 @@ This document records the physically verified hardware, storage layout, and Cach
 | **CUDA Toolkit** | CUDA 13.5 (`/opt/cuda/bin/nvcc`) |
 | **DKMS & Unlock Packages** | `dkms 3.4.5-1`, `gpu-unlock-dkms 2.0.0-1`, `gpu-unlock-firmware 2.0.0-1` (`610.43.03`) |
 | **Initramfs** | `mkinitcpio` (`systemd` hook) with `/etc/mkinitcpio.conf.d/zz-gpu-unlock.conf` (`MODULES=(gpu_unlock)`) |
-| **Primary Internal Bootloader** | `GRUB 2.16` (`/boot/efi/EFI/CACHYOS/GRUBX64.EFI`) + `/etc/grub.d/41_cachyos_rtx3090_unlock` |
-| **Dual-Boot Fallbacks** | Stock `CachyOS Linux` (`10_linux`, `GRUB_DEFAULT=0`) and `Windows Boot Manager` (`Boot0000*`) |
+| **Primary Internal Bootloader** | `GRUB 2.16` (`/boot/efi/EFI/CACHYOS/GRUBX64.EFI`) + `/etc/grub.d/09_cachyos_rtx3090_unlock` |
+| **Dual-Boot Order & Fallbacks** | 1st: `Windows Boot Manager` (`08_os-prober`, `GRUB_DEFAULT=0`, `Boot0000*`) · 2nd: `CachyOS (RTX 3090 Unlocked)` (`09_cachyos_rtx3090_unlock`) · 3rd: Stock `CachyOS Linux` (`10_linux`) |
