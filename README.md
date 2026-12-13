@@ -1,5 +1,7 @@
 # MSI RTX 3090 Ventus 3X OC — CachyOS Linux GPU Unlock
 
+[![release](https://img.shields.io/github/v/release/g3org3yo/rtx3090-msi-ventus3x-cachyos-unlock?label=download)](https://github.com/g3org3yo/rtx3090-msi-ventus3x-cachyos-unlock/releases/latest)
+
 [![Target GPU](https://img.shields.io/badge/GPU-RTX%203090%2010DE%3A2204-76B900.svg)](HARDWARE.md)
 [![Subsystem](https://img.shields.io/badge/Subsys-MSI%201462%3A3881-blue.svg)](HARDWARE.md)
 [![OS](https://img.shields.io/badge/OS-CachyOS%20Linux%207.3.7--2-00AA88.svg)](#1-architecture-cachyos-linux-vs-windows-11-usb)
